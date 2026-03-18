@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Lịch sử</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            color: #333;
+        }
+        h1, h2 {
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+        }
+        .options label {
+            display: block;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+        .sub-question {
+            margin-left: 20px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .correct-text { color: green; font-weight: bold; }
+        .incorrect-text { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>Ôn sử</h1>
+    <div id="quiz-container"></div>
+    <button onclick="nopBai()">Nộp bài</button>
+    <div id="result"></div>
+
+    <script>
+        const quizData = {
+            "phan_1_trac_nghiem": [
+                { "cau": 1, "noi_dung": "Để giải quyết nạn đói trước mắt sau Cách mạng tháng Tám 1945, Chính phủ đã làm gì?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Kêu gọi “nhường cơm sẻ áo”, “lập hũ gạo cứu đói”.", "la_dap_an_dung": true }, { "dap_an": "B", "noi_dung": "Nhập khẩu lương thực từ nước ngoài.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Phát hành thêm tiền để mua lương thực.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Giảm thuế nông nghiệp.", "la_dap_an_dung": false } ] },
+                { "cau": 2, "noi_dung": "Tháng 11/1946, Chính phủ Việt Nam Dân chủ Cộng hòa đã thực hiện việc gì?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Tổ chức tổng tuyển cử.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Ban hành hiến pháp mới.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Phát hành tiền Việt Nam.", "la_dap_an_dung": true }, { "dap_an": "D", "noi_dung": "Thành lập Ngân hàng quốc gia.", "la_dap_an_dung": false } ] },
+                { "cau": 3, "noi_dung": "Trận đánh tiêu biểu nhất của ta trên đường số 4 trong chiến dịch Việt Bắc thu – đông 1947 là:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Đông Khê.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Thất Khê.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Đèo Bông Lau.", "la_dap_an_dung": true }, { "dap_an": "D", "noi_dung": "Cao Bằng.", "la_dap_an_dung": false } ] },
+                { "cau": 4, "noi_dung": "Âm mưu của Pháp trong cuộc tấn công quy mô lên Việt Bắc năm 1947 là:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Mở rộng vùng chiếm đóng ở miền núi.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Tiêu diệt lực lượng chủ lực của ta.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Chiếm căn cứ địa cách mạng.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Nhanh chóng kết thúc chiến tranh trong danh dự.", "la_dap_an_dung": true } ] },
+                { "cau": 5, "noi_dung": "Nội dung nào [!b:$không phản ánh đúng$] ý nghĩa của phong trào Đồng Khởi ở miền Nam Việt Nam (1959–1960)?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Giáng đòn nặng nề vào chính quyền tay sai.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Làm thất bại “Chiến tranh đặc biệt” của Mỹ.", "la_dap_an_dung": true }, { "dap_an": "C", "noi_dung": "Làm lung lay chính quyền Ngô Đình Diệm.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Đưa cách mạng miền Nam chuyển sang thế tiến công.", "la_dap_an_dung": false } ] },
+                { "cau": 6, "noi_dung": "Để giải quyết khó khăn về tài chính sau Cách mạng tháng Tám, Chính phủ đã:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Tăng thuế.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Tổ chức quyên góp “Quỹ độc lập”.", "la_dap_an_dung": true }, { "dap_an": "C", "noi_dung": "Vay tiền nước ngoài.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "In thêm tiền giấy.", "la_dap_an_dung": false } ] },
+                { "cau": 7, "noi_dung": "Biện pháp lâu dài để giải quyết nạn đói ở nước ta sau năm 1945 là:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Tăng gia sản xuất.", "la_dap_an_dung": true }, { "dap_an": "B", "noi_dung": "Mở rộng nhập khẩu lương thực.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Phát tiền cứu trợ.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Giảm dân số nông thôn.", "la_dap_an_dung": false } ] },
+                { "cau": 8, "noi_dung": "Trận đánh tiêu biểu của quân ta trên sông Lô trong chiến dịch Việt Bắc thu – đông 1947 là:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Đoan Hùng – Khe Lau.", "la_dap_an_dung": true }, { "dap_an": "B", "noi_dung": "Việt Trì – Phú Thọ.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Tuyên Quang – Hà Giang.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Lạng Sơn – Cao Bằng.", "la_dap_an_dung": false } ] },
+                { "cau": 9, "noi_dung": "Nội dung nào [!b:$không phải mục tiêu$] của Đảng khi mở chiến dịch Biên giới thu – đông 1950?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Tiêu diệt một bộ phận sinh lực địch.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Khai thông biên giới Việt – Trung.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Giam chân địch ở vùng núi.", "la_dap_an_dung": true }, { "dap_an": "D", "noi_dung": "Mở rộng và củng cố căn cứ địa Việt Bắc.", "la_dap_an_dung": false } ] },
+                { "cau": 10, "noi_dung": "Phong trào Đồng Khởi (1959–1960) nổ ra đầu tiên ở đâu?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Trà Vinh.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Mỏ Cày (Bến Tre).", "la_dap_an_dung": true }, { "dap_an": "C", "noi_dung": "Long An.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Sóc Trăng.", "la_dap_an_dung": false } ] },
+                { "cau": 11, "noi_dung": "Ở vĩ tuyến 16 sau Cách mạng tháng Tám 1945, quân Trung Hoa Dân Quốc và tay sai vào Việt Nam nhằm mục đích gì?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Giải giáp quân Nhật.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Giúp Việt Nam ổn định tình hình.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Lật đổ chính quyền cách mạng.", "la_dap_an_dung": true }, { "dap_an": "D", "noi_dung": "Hỗ trợ kinh tế.", "la_dap_an_dung": false } ] },
+                { "cau": 12, "noi_dung": "Phía Nam, thực dân Pháp quay trở lại xâm lược nước ta dưới sự giúp đỡ của lực lượng nào?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Quân Anh.", "la_dap_an_dung": true }, { "dap_an": "B", "noi_dung": "Quân Mỹ.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Quân Nhật.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Quân Trung Hoa Dân Quốc.", "la_dap_an_dung": false } ] },
+                { "cau": 13, "noi_dung": "Lực lượng vũ trang Việt Nam Giải phóng quân sau Cách mạng tháng Tám đổi tên thành:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Quân đội nhân dân Việt Nam.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Quân giải phóng miền Nam.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Dân quân tự vệ.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Vệ quốc đoàn.", "la_dap_an_dung": true } ] },
+                { "cau": 14, "noi_dung": "Sự kiện nào diễn ra ngày [!b:$23/9/1945$]?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Nhật đầu hàng Đồng minh.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Pháp tái chiếm Việt Nam lần 2.", "la_dap_an_dung": true }, { "dap_an": "C", "noi_dung": "Tổng tuyển cử toàn quốc.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Kí Hiệp định Sơ bộ.", "la_dap_an_dung": false } ] },
+                { "cau": 15, "noi_dung": "Tháng 10/1945, Pháp mở rộng đánh chiếm Nam Bộ và:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Nam Trung Bộ.", "la_dap_an_dung": true }, { "dap_an": "B", "noi_dung": "Bắc Trung Bộ.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Tây Nguyên.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Bắc Bộ.", "la_dap_an_dung": false } ] },
+                { "cau": 16, "noi_dung": "Để tránh cùng lúc phải đối phó với nhiều kẻ thù, Chính phủ ta đã kí với Pháp:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Hiệp định Giơ-ne-vơ.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Hiệp ước Hòa bình.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Tạm ước 1947.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Hiệp định Sơ bộ 6/3/1946.", "la_dap_an_dung": true } ] },
+                { "cau": 17, "noi_dung": "Nội dung nào [!b:$không phải nguyên nhân$] khiến Pháp xây dựng Điện Biên Phủ thành tập đoàn cứ điểm mạnh nhất Đông Dương?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Khống chế vùng Tây Bắc.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Kế hoạch Nava đã thất bại hoàn toàn.", "la_dap_an_dung": true }, { "dap_an": "C", "noi_dung": "Cắt đường liên lạc quốc tế của ta.", "la_dap_an_dung": false }, { "dap_an": "D", "noi_dung": "Thu hút và tiêu diệt chủ lực của ta.", "la_dap_an_dung": false } ] },
+                { "cau": 18, "noi_dung": "Mỹ can thiệp ngày càng sâu vào chiến tranh Đông Dương (1945–1954) vì:", "lua_chon": [ { "dap_an": "A", "noi_dung": "Muốn giúp Pháp phục hồi kinh tế.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Bảo vệ lợi ích thương mại.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Muốn từng bước thay chân Pháp ở Đông Dương.", "la_dap_an_dung": true }, { "dap_an": "D", "noi_dung": "Bảo vệ Nhật Bản.", "la_dap_an_dung": false } ] },
+                { "cau": 19, "noi_dung": "Nội dung nào [!b:$không nằm trong Hiệp định Giơ-ne-vơ 1954 về Đông Dương$]?", "lua_chon": [ { "dap_an": "A", "noi_dung": "Các nước tôn trọng độc lập, chủ quyền của Đông Dương.", "la_dap_an_dung": false }, { "dap_an": "B", "noi_dung": "Ngừng bắn và lập lại hòa bình ở Đông Dương.", "la_dap_an_dung": false }, { "dap_an": "C", "noi_dung": "Việt Nam sẽ thực hiện thống nhất bằng cuộc tổng tuyển cử tự do.", "la_dap_an_dung": true }, { "dap_an": "D", "noi_dung": "Các bên tập kết quân ở hai miền.", "la_dap_an_dung": false } ] }
+            ],
+            "phan_2_dung_sai": [
+                { "cau": 1, "nhan_dinh": [ { "y": "a", "noi_dung": "Đoạn tư liệu thể hiện rõ vai trò và vị thế của thủ đô Hà Nội trong cuộc đấu trong các đô thị phía B vĩ tuyến 16", "la_nhan_dinh_dung": true }, { "y": "b", "noi_dung": "Quân dân Hà Nội đã chiến đấu với tinh thần “quyết tử cho Tổ Quốc,quyết sinh”có vai trò to lớn", "la_nhan_dinh_dung": true }, { "y": "c", "noi_dung": "Cuối 1946,quân dân Hà Nội chiến đấu nhằm mục tiêu hàng đầu là tiêu diệt quân đội và chính quyền Pháp", "la_nhan_dinh_dung": false }, { "y": "d", "noi_dung": "Cuộc chiến đấu của quân dân Hà Nội có tác động to lớn đến các địa phương khác trong việc chuẩn bị cho kháng chiến lâu dài", "la_nhan_dinh_dung": true } ] },
+                { "cau": 2, "nhan_dinh": [ { "y": "a", "noi_dung": "Đoạn tư liệu phản ánh về đường lối kháng chiến toàn dân của Đảng trong cuộc kháng chiến chống Pháp", "la_nhan_dinh_dung": true }, { "y": "b", "noi_dung": "Sự tham gia của nhân dân là nhân tố quan trọng tạo nên thắng lợi của cuộc kháng chiến chống pháp", "la_nhan_dinh_dung": true }, { "y": "c", "noi_dung": "Trong đường lối kháng chiến,Đảng chú trọng công tác xây dựng hậu phương kháng chiến", "la_nhan_dinh_dung": true }, { "y": "d", "noi_dung": "Đảng chủ trương vừa đánh vừa đàm phán với pháp ngay từ cuộc kháng chiến to", "la_nhan_dinh_dung": false } ] }
+            ]
+        };
+
+        function shuffleArray(array) {
+            let shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        let thongTinKiemTra = []; 
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let html = '';
+            thongTinKiemTra = [];
+
+            html += '<h2>I. Trắc nghiệm nhiều lựa chọn</h2>';
+            const tracNghiemRandom = shuffleArray(quizData.phan_1_trac_nghiem);
+            
+            tracNghiemRandom.forEach((q, index) => {
+                let dapAnDung = q.lua_chon.find(lc => lc.la_dap_an_dung).dap_an;
+                thongTinKiemTra.push({ type: 'tn', id: `tn-${q.cau}`, dapAn: dapAnDung });
+
+                html += `<div class="question" id="div-tn-${q.cau}">`;
+                html += `<p><strong>Câu ${index + 1}:</strong> ${q.noi_dung.replace('[!b:$', '').replace('$]', '')}</p>`;
+                html += `<div class="options">`;
+                
+                q.lua_chon.forEach(lc => {
+                    html += `<label><input type="radio" name="tn-${q.cau}" value="${lc.dap_an}"> ${lc.dap_an}. ${lc.noi_dung}</label>`;
+                });
+                
+                html += `</div><div class="feedback" id="feedback-tn-${q.cau}"></div></div>`;
+            });
+
+            html += '<h2>II. Câu hỏi Đúng / Sai</h2>';
+            const dungSaiRandom = shuffleArray(quizData.phan_2_dung_sai);
+
+            dungSaiRandom.forEach((q, index) => {
+                html += `<div class="question">`;
+                html += `<p><strong>Câu ${index + 1}:</strong> Đọc các nhận định sau và chọn Đúng hoặc Sai:</p>`;
+                
+                q.nhan_dinh.forEach(nd => {
+                    let idNd = `ds-${q.cau}-${nd.y}`;
+                    thongTinKiemTra.push({ type: 'ds', id: idNd, dapAn: nd.la_nhan_dinh_dung.toString() });
+
+                    html += `<div class="sub-question">`;
+                    html += `<p>${nd.y}) ${nd.noi_dung}</p>`;
+                    html += `<label><input type="radio" name="${idNd}" value="true"> Đúng</label> `;
+                    html += `<label><input type="radio" name="${idNd}" value="false"> Sai</label>`;
+                    html += `<div class="feedback" id="feedback-${idNd}"></div>`;
+                    html += `</div>`;
+                });
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function nopBai() {
+            let diem = 0;
+            let tongCau = thongTinKiemTra.length;
+
+            thongTinKiemTra.forEach(item => {
+                let selected = document.querySelector(`input[name="${item.id}"]:checked`);
+                let feedbackDiv = document.getElementById(`feedback-${item.id}`);
+                
+                if (selected) {
+                    if (selected.value === item.dapAn) {
+                        diem++;
+                        feedbackDiv.innerHTML = `<span class="correct-text">✓ Trả lời đúng!</span>`;
+                    } else {
+                        feedbackDiv.innerHTML = `<span class="incorrect-text">✗ Sai. Đáp án đúng là: ${item.dapAn === 'true' ? 'Đúng' : (item.dapAn === 'false' ? 'Sai' : item.dapAn)}</span>`;
+                    }
+                } else {
+                    feedbackDiv.innerHTML = `<span class="incorrect-text">⚠ Bạn chưa trả lời câu này! Đáp án đúng là: ${item.dapAn === 'true' ? 'Đúng' : (item.dapAn === 'false' ? 'Sai' : item.dapAn)}</span>`;
+                }
+            });
+
+            document.getElementById('result').innerText = `đúng ${diem} / ${tongCau} câu.`;
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>

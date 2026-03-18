@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn tập Lịch sử</title>
+    <title>Lịch sử</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -11,26 +11,38 @@
             max-width: 800px;
             margin: 0 auto;
             padding: 20px;
-            color: #333;
+            /* Giao diện tối */
+            background-color: #121212; 
+            color: #e0e0e0; 
         }
         h1, h2 {
-            border-bottom: 1px solid #ccc;
+            border-bottom: 1px solid #444;
             padding-bottom: 5px;
+            color: #ffffff;
         }
         .question {
             margin-bottom: 20px;
-            padding: 10px;
-            background-color: #f9f9f9;
-            border: 1px solid #ddd;
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 6px;
         }
         .options label {
             display: block;
-            margin-bottom: 5px;
+            margin-bottom: 8px;
             cursor: pointer;
+            padding: 5px;
+            border-radius: 4px;
+        }
+        .options label:hover {
+            background-color: #2a2a2a;
         }
         .sub-question {
             margin-left: 20px;
             margin-bottom: 10px;
+            padding: 10px;
+            background-color: #252525;
+            border-radius: 4px;
         }
         button {
             padding: 10px 20px;
@@ -40,6 +52,8 @@
             color: white;
             border: none;
             margin-top: 20px;
+            border-radius: 4px;
+            transition: background-color 0.2s;
         }
         button:hover {
             background-color: #45a049;
@@ -48,14 +62,19 @@
             margin-top: 20px;
             font-size: 18px;
             font-weight: bold;
+            padding: 10px;
+            background-color: #1e1e1e;
+            border-radius: 4px;
+            display: inline-block;
         }
-        .correct-text { color: green; font-weight: bold; }
-        .incorrect-text { color: red; font-weight: bold; }
+        /* Chỉnh màu chữ báo kết quả sáng hơn cho nền tối */
+        .correct-text { color: #4ade80; font-weight: bold; } 
+        .incorrect-text { color: #f87171; font-weight: bold; } 
     </style>
 </head>
 <body>
 
-    <h1>Ôn sử</h1>
+    <h1>Bài tập Ôn tập</h1>
     <div id="quiz-container"></div>
     <button onclick="nopBai()">Nộp bài</button>
     <div id="result"></div>
@@ -98,7 +117,7 @@
             return shuffled;
         }
 
-        let thongTinKiemTra = []; 
+        let thongTinKiemTra = [];
 
         function renderQuiz() {
             const container = document.getElementById('quiz-container');
@@ -136,15 +155,16 @@
 
                     html += `<div class="sub-question">`;
                     html += `<p>${nd.y}) ${nd.noi_dung}</p>`;
-                    html += `<label><input type="radio" name="${idNd}" value="true"> Đúng</label> `;
-                    html += `<label><input type="radio" name="${idNd}" value="false"> Sai</label>`;
-                    html += `<div class="feedback" id="feedback-${idNd}"></div>`;
+                    html += `<label style="display:inline-block; margin-right: 15px;"><input type="radio" name="${idNd}" value="true"> Đúng</label>`;
+                    html += `<label style="display:inline-block;"><input type="radio" name="${idNd}" value="false"> Sai</label>`;
+                    html += `<div class="feedback" id="feedback-${idNd}" style="margin-top: 5px;"></div>`;
                     html += `</div>`;
                 });
                 html += `</div>`;
             });
 
             container.innerHTML = html;
+            document.getElementById('result').innerText = '';
         }
 
         function nopBai() {
@@ -167,7 +187,7 @@
                 }
             });
 
-            document.getElementById('result').innerText = `đúng ${diem} / ${tongCau} câu.`;
+            document.getElementById('result').innerText = `đúng ${diem} / ${tongCau}.`;
             window.scrollTo(0, document.body.scrollHeight);
         }
 
